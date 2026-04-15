@@ -11,12 +11,9 @@ import './App.css'
 
 function App() {
   const [view, setView] = useState<'todo' | 'games' | 'chatbot' | 'library' | 'translate' | 'test'>('todo')
-  const [activityId, setActivityId] = useState<string | null>(null)
 
   useEffect(() => {
     const id = activityTracker.startActivity('todo', 'App Session Started')
-    setActivityId(id)
-    
     return () => {
       if (id) {
         activityTracker.endActivity(id)

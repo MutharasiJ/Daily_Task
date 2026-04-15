@@ -16,11 +16,9 @@ function LanguageTest() {
   const [showScore, setShowScore] = useState(false)
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null)
   const [answered, setAnswered] = useState(false)
-  const [activityId, setActivityId] = useState<string | null>(null)
 
   useEffect(() => {
     const id = activityTracker.startActivity('test', 'Language Learning Test')
-    setActivityId(id)
     return () => {
       if (id) {
         activityTracker.endActivity(id)

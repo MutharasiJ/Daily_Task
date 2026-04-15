@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import TicTacToe from './games/TicTacToe'
 import NumberGuessing from './games/NumberGuessing'
 import RockPaperScissors from './games/RockPaperScissors'

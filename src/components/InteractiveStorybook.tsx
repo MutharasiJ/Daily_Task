@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { activityTracker } from '../utils/activityTracker'
 
 interface Storybook {
@@ -16,7 +16,6 @@ function InteractiveStorybook() {
   const [selectedBook, setSelectedBook] = useState<Storybook | null>(null)
   const [scrollProgress, setScrollProgress] = useState(0)
   const [activityId, setActivityId] = useState<string | null>(null)
-  const [startReadTime, setStartReadTime] = useState<number>(0)
 
   const storybooks: Storybook[] = [
     {
@@ -181,13 +180,6 @@ Don't let language be a barrier. Make it your bridge.`,
     setScrollProgress(0)
     const id = activityTracker.startActivity('read', `Reading: ${book.title}`)
     setActivityId(id)
-    setStartReadTime(Date.now())
-  }
-
-  const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
-    const element = e.currentTarget
-    const scrollPercentage = (element.scrollLeft / (element.scrollWidth - element.clientWidth)) * 100
-    setScrollProgress(scrollPercentage)
   }
 
   const handleBackToLibrary = () => {

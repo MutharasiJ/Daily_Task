@@ -72,10 +72,6 @@ function ToDoList() {
     setEditDate('')
   }
 
-  const rescheduleTask = (id: number, newDate: string) => {
-    setTasks(tasks.map(task => task.id === id ? { ...task, date: newDate } : task))
-  }
-
   const getActivityIcon = (type: string): string => {
     const icons: { [key: string]: string } = {
       'todo': '✓',

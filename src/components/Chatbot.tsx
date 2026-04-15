@@ -12,11 +12,9 @@ function Chatbot() {
     { id: 1, text: 'Hi! I am your learning buddy! Ask me anything about English or Tamil to English translation. How can I help you today?', sender: 'bot' }
   ])
   const [input, setInput] = useState('')
-  const [activityId, setActivityId] = useState<string | null>(null)
 
   useEffect(() => {
     const id = activityTracker.startActivity('chat', 'Chatting with Learning Bot')
-    setActivityId(id)
     return () => {
       if (id) {
         activityTracker.endActivity(id)
